@@ -36,7 +36,7 @@
 					<a href="<?php echo html_escape($item['request_access_url']); ?>" class="btn btn-xs btn-info"><?php echo lang('gp_module_enable'); ?></a>
 				<?php endif; ?>
 			</td>
-			<td><?php echo html_escape($item['validto']); ?></td>
+			<td><?php echo html_escape($item['validto'] ?? ''); ?></td>
 			<td class="text-right">
 				<?php if ($is_disabled) : ?>
 					<form method="post" class="form-inline" style="display:inline" action="<?php echo html_escape(module_switch_url('enable', $item['name'], $item['client_name'])); ?>">

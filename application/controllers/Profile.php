@@ -41,7 +41,13 @@ class Profile extends CI_Controller
 			$data['role_name'] = null;
 		}
 
-		$data['modules'] = $this->user_modules($id);
+		$data['modules'] = array();
+		foreach ($this->user_modules($id) as $module) {
+			if (!$this->is_public_module($module)) {
+				$data['modules'][] = $module;
+			}
+		}
+		$data['modules_public'] = $this->public_modules();
 
 		$this->load->view('templates/header', $data);
 		$this->load->view('templates/header_navigation', $data);
@@ -64,7 +70,7 @@ class Profile extends CI_Controller
 //            $this->load->view('user_projects_view', $data);
 //        }
 
-        if (($data['projects_public'] === null) or (empty($data['projects_public']))) {
+        if (empty($data['projects_public']) && empty($data['modules_public'])) {
             $this->load->view('message_view', array('message' => $this->lang->line('gp_no_public_projects'), 'type' => 'info'));
         } else {
             $this->load->view('public_projects_view', $data);
@@ -81,6 +87,22 @@ class Profile extends CI_Controller
         }
 
         return $this->module_model->get_user_modules($user_id);
+    }
+
+    private function public_modules()
+    {
+        if (!$this->load_module_model()) {
+            return array();
+        }
+
+        return $this->module_model->get_public_modules();
+    }
+
+    private function is_public_module($module)
+    {
+        $public = is_object($module) ? ($module->public ?? false) : ($module['public'] ?? false);
+
+        return in_array($public, array(true, 1, '1', 't', 'true'), true);
     }
 
     //modules are an extension to gisportal, the model is not always deployed

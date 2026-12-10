@@ -43,7 +43,7 @@ $lang['gp_users_title'] = 'Users';
 $lang['gp_home'] = 'Home';
 
 $lang['gp_user_projects'] = 'User projects';
-$lang['gp_public_projects'] = 'Public projects';
+$lang['gp_public_projects'] = 'Public projects and modules';
 $lang['gp_all_projects'] = 'All projects';
 $lang['gp_client'] = 'Client';
 $lang['gp_project'] = 'Project';

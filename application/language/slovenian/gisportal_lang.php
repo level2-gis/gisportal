@@ -43,7 +43,7 @@ $lang['gp_users_title'] = 'Uporabniki';
 $lang['gp_home'] = 'Domov';
 
 $lang['gp_user_projects'] = 'Projekti uporabnika';
-$lang['gp_public_projects'] = 'Javni projekti';
+$lang['gp_public_projects'] = 'Javni projekti in moduli';
 $lang['gp_all_projects'] = 'Vsi projekti';
 $lang['gp_client'] = 'Stranka';
 $lang['gp_project'] = 'Projekt';

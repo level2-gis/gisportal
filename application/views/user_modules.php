@@ -1,3 +1,9 @@
+<?php
+$CI =& get_instance();
+$csrf_field = $CI->config->item('csrf_protection')
+	? '<input type="hidden" name="' . html_escape($CI->security->get_csrf_token_name()) . '" value="' . html_escape($CI->security->get_csrf_hash()) . '" />'
+	: '';
+?>
 <h4><?php echo $modules_heading; ?></h4>
 <table class="table table-hover table-condensed">
 	<thead>
@@ -40,11 +46,13 @@
 			<td class="text-right">
 				<?php if ($is_disabled) : ?>
 					<form method="post" class="form-inline" style="display:inline" action="<?php echo html_escape(module_switch_url('enable', $item['name'], $item['client_name'])); ?>">
+											<?php echo $csrf_field; ?>
 						<button type="submit" class="btn btn-xs btn-success"><?php echo lang('gp_module_enable'); ?></button>
 					</form>
 				<?php elseif (!$is_request && !empty($item['user_role_id'])) : ?>
 					<form method="post" class="form-inline" style="display:inline" action="<?php echo html_escape(module_switch_url('disable', $item['name'], $item['client_name'])); ?>"
 						  onsubmit="return confirm(<?php echo html_escape(json_encode(lang('gp_module_disable_confirm'))); ?>);">
+						  						<?php echo $csrf_field; ?>
 						<button type="submit" class="btn btn-xs btn-default"><?php echo lang('gp_module_disable'); ?></button>
 					</form>
 				<?php endif; ?>

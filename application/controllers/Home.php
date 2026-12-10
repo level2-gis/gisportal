@@ -72,13 +72,13 @@ class Home extends CI_Controller
                 //we have client administrator
                 array_push($ret, (array)$this->client_model->get_client($filter));
             }
-            $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE);
+            $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE, TRUE);
             if(!empty($groups)) {
                 $ret = array_unique(array_merge($ret, $this->client_model->get_clients($groups, false, false)), SORT_REGULAR);
             }
         } else {
             if(!$is_admin) {
-                $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE);
+                $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE, TRUE);
             }
             $ret = $this->client_model->get_clients($groups, $is_admin, false);
         }

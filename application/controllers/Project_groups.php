@@ -818,14 +818,14 @@ class Project_groups extends CI_Controller
             //we have client administrator only if filter and client id match
             if($filter !== (integer)$client_id) {
                 //normal user, return only groups with access
-                $user_groups = $this->user_model->get_project_group_ids($user->user_id, TRUE);
+                $user_groups = $this->user_model->get_project_group_ids($user->user_id, TRUE, TRUE);
             }
             $ret = $this->build_child_groups($client_id, $parent_id, $user_groups);
 
         } else {
             if(!$is_admin) {
                 //normal user, return only groups with access
-                $user_groups = $this->user_model->get_project_group_ids($user->user_id, TRUE);
+                $user_groups = $this->user_model->get_project_group_ids($user->user_id, TRUE, TRUE);
             }
             $ret = $this->build_child_groups($client_id, $parent_id, $user_groups);
         }

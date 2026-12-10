@@ -22,7 +22,7 @@
         <tr>
             <td><?php echo html_escape($module_item['client_display_name']); ?></td>
             <td>
-                <a target="_self" href="<?php echo site_url(array('modules', $module_item['name'], $module_item['start'], $module_item['client_name'])); ?>">
+                <a target="_self" href="<?php echo module_url($module_item['name'], $module_item['start'], $module_item['client_name']); ?>">
                     <?php echo html_escape(empty($module_item['display_name']) ? $module_item['name'] : $module_item['display_name']); ?>
                 </a>
             </td>

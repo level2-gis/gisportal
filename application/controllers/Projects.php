@@ -125,7 +125,7 @@ class Projects extends CI_Controller
 			$modules['modules'] = [];
 			if (file_exists(APPPATH . "models/modules/Module_model.php")) {
 				$this->load->model('modules/module_model');
-				$modules['modules'] = $this->module_model->get_modules($client_id, $group_id);
+				$modules['modules'] = $this->module_model->get_modules($client_id, $group_id, $this->session->userdata('user_id'));
 				$modules['client'] = $client->name;
 			}
 
@@ -1567,7 +1567,7 @@ class Projects extends CI_Controller
                 $projects_1 = [];
             }
 
-            $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE);
+            $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE, TRUE);
             $projects_2 = $this->project_model->get_projects($client_id, $groups,  FALSE);
 
             if(empty($projects_2)) {
@@ -1577,7 +1577,7 @@ class Projects extends CI_Controller
             }
         } else {
             if(!$is_admin) {
-                $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE);
+                $groups = $this->user_model->get_project_group_ids($user->user_id, TRUE, TRUE);
             }
             $ret = $this->project_model->get_projects($client_id, $groups,  $is_admin);
         }

@@ -2,7 +2,7 @@
 $color = $this->config->item('main_color') == null ? '#28377a' : $this->config->item('main_color');
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sl">
 
 <head>
 

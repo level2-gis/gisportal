@@ -1,3 +1,4 @@
+<?php echo $this->session->flashdata('alert'); ?>
 <div class="page-header clearfix">
 	<h1 class="col-xs-8"><span class="glyphicon glyphicon-user"
 							   aria-hidden="true"></span> <?php echo html_escape($user->display_name); ?></h1>

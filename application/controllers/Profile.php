@@ -42,11 +42,24 @@ class Profile extends CI_Controller
 		}
 
 		$data['modules'] = array();
+		$granted_ids = array();
 		foreach ($this->user_modules($id) as $module) {
 			if (!$this->is_public_module($module)) {
+				$module['disabled'] = in_array($module['disabled'] ?? false, array(true, 1, '1', 't', 'true'), true);
+				$data['modules'][] = $module;
+				$granted_ids[$module['module_id']] = true;
+			}
+		}
+		//non public modules without access are listed too, so the user can request it
+		foreach ($this->non_public_modules() as $module) {
+			if (!isset($granted_ids[$module['module_id']])) {
+				$module['request_access_url'] = module_access_request_url($module['name'], $module['client_name']);
 				$data['modules'][] = $module;
 			}
 		}
+		usort($data['modules'], function ($a, $b) {
+			return strcasecmp($a['client_display_name'] . ' ' . $a['display_name'], $b['client_display_name'] . ' ' . $b['display_name']);
+		});
 		$data['modules_public'] = $this->public_modules();
 
 		$this->load->view('templates/header', $data);
@@ -89,13 +102,22 @@ class Profile extends CI_Controller
         return $this->module_model->get_user_modules($user_id);
     }
 
+    private function non_public_modules()
+    {
+        if (!$this->load_module_model()) {
+            return array();
+        }
+
+        return $this->module_model->get_modules_by_visibility(false);
+    }
+
     private function public_modules()
     {
         if (!$this->load_module_model()) {
             return array();
         }
 
-        return $this->module_model->get_public_modules();
+        return $this->module_model->get_modules_by_visibility(true);
     }
 
     private function is_public_module($module)

@@ -190,7 +190,15 @@ $lang['gp_module_access_granted'] = 'Access to the module was activated.';
 $lang['gp_module'] = 'Module';
 $lang['gp_modules'] = 'Modules';
 $lang['gp_valid_to'] = 'Valid to';
-$lang['gp_module_my_access'] = 'My modules';
+$lang['gp_module_my_access'] = 'Modules';
+$lang['gp_module_disable'] = 'Deactivate';
+$lang['gp_module_enable'] = 'Activate';
+$lang['gp_module_disabled'] = 'Deactivated';
+$lang['gp_module_disable_confirm'] = 'The module will be deactivated. Your access and its validity are kept and you can activate the module again at any time.';
+$lang['gp_module_disabled_info'] = 'module deactivated.';
+$lang['gp_module_enabled_info'] = 'module activated.';
+$lang['gp_module_switch_failed'] = 'The module change could not be saved.';
+$lang['gp_module_reactivate_info'] = 'You have deactivated this module. Your previous access is kept and you can activate it again.';
 
 $lang['gp_map'] = 'Map';
 

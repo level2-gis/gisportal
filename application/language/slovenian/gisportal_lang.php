@@ -190,7 +190,15 @@ $lang['gp_module_access_granted'] = 'Dostop do modula je vklopljen.';
 $lang['gp_module'] = 'Modul';
 $lang['gp_modules'] = 'Moduli';
 $lang['gp_valid_to'] = 'Velja do';
-$lang['gp_module_my_access'] = 'Moji moduli';
+$lang['gp_module_my_access'] = 'Moduli';
+$lang['gp_module_disable'] = 'Deaktiviraj';
+$lang['gp_module_enable'] = 'Aktiviraj';
+$lang['gp_module_disabled'] = 'Deaktiviran';
+$lang['gp_module_disable_confirm'] = 'Modul bo deaktiviran. Vaš dostop in veljavnost ostaneta shranjena, modul pa lahko kadarkoli ponovno aktivirate.';
+$lang['gp_module_disabled_info'] = 'modul je deaktiviran.';
+$lang['gp_module_enabled_info'] = 'modul je aktiviran.';
+$lang['gp_module_switch_failed'] = 'Spremembe modula ni bilo mogoče shraniti.';
+$lang['gp_module_reactivate_info'] = 'Ta modul ste deaktivirali. Vaš prejšnji dostop je shranjen in ga lahko ponovno aktivirate.';
 
 $lang['gp_map'] = 'Karta';
 

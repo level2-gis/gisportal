@@ -233,7 +233,14 @@ class User_model extends CI_Model
         }
     }
 
-    function get_project_group_ids($user_id, $group = FALSE) {
+    /**
+     * @param bool $only_active_modules leave out groups that are only there for modules the user switched off
+     *                                  (no project and no other active module in the group), roles themselves stay untouched
+     */
+    function get_project_group_ids($user_id, $group = FALSE, $only_active_modules = FALSE) {
+        //modules are an extension, tables may be missing
+        $only_active_modules = $only_active_modules && $this->db->table_exists('client_modules') && $this->db->table_exists('user_modules_disabled');
+
         if($group) {
             $this->db->select('array_agg(project_group_id) AS project_group_ids');
         } else {
@@ -241,6 +248,21 @@ class User_model extends CI_Model
         }
         $this->db->where('user_id', $user_id);
         $this->db->where('project_group_id !=', null);
+        if ($only_active_modules) {
+            $this->db->where('NOT (
+                EXISTS (
+                    SELECT 1 FROM user_modules_disabled d
+                    JOIN client_modules cm ON cm.id = d.module_id
+                    WHERE d.user_id = users_roles.user_id AND cm.project_group_id = users_roles.project_group_id
+                )
+                AND NOT EXISTS (
+                    SELECT 1 FROM client_modules cm
+                    WHERE cm.project_group_id = users_roles.project_group_id
+                        AND NOT EXISTS (SELECT 1 FROM user_modules_disabled d WHERE d.module_id = cm.id AND d.user_id = users_roles.user_id)
+                )
+                AND NOT EXISTS (SELECT 1 FROM projects p WHERE p.project_group_id = users_roles.project_group_id)
+            )', null, false);
+        }
         $query = $this->db->get('users_roles');
         if ($query->result()) {
             if($group) {

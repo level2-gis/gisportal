@@ -188,6 +188,23 @@ class User_model extends CI_Model
 		return FALSE;
 	}
 
+	function update_project_group_access($group_id, $user_id, $validto, $is_paid, $customer_ref)
+	{
+		$customer_ref = trim((string)$customer_ref);
+		if ($customer_ref === '') {
+			$customer_ref = null;
+		}
+
+		$this->db->set('validto', $validto);
+		$this->db->set('is_paid', $is_paid);
+		$this->db->set('customer_ref', $customer_ref);
+		$this->db->where('user_id', $user_id);
+		$this->db->where('project_group_id', $group_id);
+		$this->db->update('users_roles');
+
+		return TRUE;
+	}
+
 
 	function delete_project_group_role($group_id, $user_id)
 	{
@@ -279,7 +296,7 @@ class User_model extends CI_Model
      * @return mixed
      */
     function get_project_group_users($group_id) {
-		$this->db->select('ur.id, ur.user_id, ur.role_id, project_group_id, user_name, user_email, r.display_name as role, last_login, count_login, registered, organization, first_name, last_name, phone, name as role_name, users_view.active, mask_id');
+    	$this->db->select('ur.id, ur.user_id, ur.role_id, project_group_id, user_name, user_email, r.display_name as role, last_login, count_login, registered, organization, first_name, last_name, phone, name as role_name, users_view.active, mask_id, ur.validto, ur.is_paid, ur.customer_ref');
 		$this->db->from('users_roles ur');
         $this->db->join('users_view', 'users_view.user_id = ur.user_id');
         $this->db->join('roles r', 'r.id = ur.role_id');

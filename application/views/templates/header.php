@@ -104,7 +104,21 @@ $color = $this->config->item('main_color') == null ? '#28377a' : $this->config->
 			fileToBig: '<?php echo lang('gp_file_to_big'); ?>',
 			areaRestrict: '<?php echo lang('gp_area_restrict'); ?>',
 			areaNoRestrict: '<?php echo lang('gp_area_no_restrict'); ?>',
-			areaRestrictMissing: '<?php echo lang('gp_area_restrict_missing'); ?>'
+			areaRestrictMissing: '<?php echo lang('gp_area_restrict_missing'); ?>',
+			editAccess: '<?php echo lang('gp_edit_access'); ?>',
+			clearValidTo: '<?php echo lang('gp_clear_validto'); ?>',
+			extendValidTo: '<?php echo lang('gp_extend_validto'); ?>',
+			customValidTo: '<?php echo lang('gp_custom_validto'); ?>',
+			noExtension: '<?php echo lang('gp_no_extension'); ?>',
+			extend30Days: '<?php echo lang('gp_extend_30_days'); ?>',
+			extend90Days: '<?php echo lang('gp_extend_90_days'); ?>',
+			extend365Days: '<?php echo lang('gp_extend_365_days'); ?>',
+			isPaid: '<?php echo lang('gp_is_paid'); ?>',
+			customerRef: '<?php echo lang('gp_customer_ref'); ?>',
+			saveText: '<?php echo lang('gp_save'); ?>',
+			returnText: '<?php echo lang('gp_return'); ?>',
+			invalidExtendDays: '<?php echo lang('gp_invalid_extend_days'); ?>',
+			invalidValidToDate: '<?php echo lang('gp_invalid_validto_date'); ?>'
 		};
 
 		//other stuff, not language strings

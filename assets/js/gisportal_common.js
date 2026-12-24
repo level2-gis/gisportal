@@ -340,6 +340,143 @@ function restrictArea(group, user, client, mask) {
 	});
 }
 
+function editUserAccess(btn, group, user) {
+	var $btn = $(btn);
+	var originalValidTo = ($btn.attr('data-validto') || '').trim();
+	var currentIsPaid = $btn.attr('data-is-paid') === '1';
+	var originalCustomerRef = ($btn.attr('data-customer-ref') || '').trim();
+
+	var message = ''
+		+ '<div class="form-group">'
+		+ '  <label for="access_validto_custom">' + GP.customValidTo + '</label>'
+		+ '  <input id="access_validto_custom" type="date" class="form-control" value="' + originalValidTo + '">'
+		+ '</div>'
+		+ '<div class="form-group">'
+		+ '  <label for="access_extend_days">' + GP.extendValidTo + '</label>'
+		+ '  <select id="access_extend_days" class="form-control">'
+		+ '    <option value="0">' + GP.noExtension + '</option>'
+		+ '    <option value="30">' + GP.extend30Days + '</option>'
+		+ '    <option value="90">' + GP.extend90Days + '</option>'
+		+ '    <option value="365">' + GP.extend365Days + '</option>'
+		+ '  </select>'
+		+ '</div>'
+		+ '<div class="checkbox">'
+		+ '  <label><input id="access_clear_validto" type="checkbox"> ' + GP.clearValidTo + '</label>'
+		+ '</div>'
+		+ '<div class="checkbox">'
+		+ '  <label><input id="access_is_paid" type="checkbox"> ' + GP.isPaid + '</label>'
+		+ '</div>'
+		+ '<div class="form-group">'
+		+ '  <label for="access_customer_ref">' + GP.customerRef + '</label>'
+		+ '  <input id="access_customer_ref" type="text" class="form-control" value="' + originalCustomerRef + '">'
+		+ '</div>';
+
+	bootbox.dialog({
+		title: GP.editAccess,
+		message: message,
+		buttons: {
+			cancel: {
+				label: GP.returnText
+			},
+			save: {
+				label: GP.saveText,
+				className: 'btn-primary',
+				callback: function () {
+					var clearValidTo = $('#access_clear_validto').is(':checked');
+					var validtoCustom = ($('#access_validto_custom').val() || '').trim();
+					var isPaid = $('#access_is_paid').is(':checked');
+					var customerRef = ($('#access_customer_ref').val() || '').trim();
+
+					if (clearValidTo) {
+						validtoCustom = '';
+					}
+
+					var changed = validtoCustom !== originalValidTo ||
+						isPaid !== currentIsPaid ||
+						customerRef !== originalCustomerRef;
+					if (!changed) {
+						return true;
+					}
+
+					$.ajax({
+						url: GP.settings.siteUrl + "/users/set_access/" + group + "/" + user,
+						method: 'POST',
+						data: {
+							validto_custom: validtoCustom,
+							is_paid: isPaid ? '1' : '0',
+							customer_ref: customerRef
+						},
+						success: function () {
+							location.reload();
+						},
+						error: function (xhr) {
+							bootbox.alert(xhr.responseText);
+						}
+					});
+
+					return false;
+				}
+			}
+		}
+	});
+
+	$('#access_is_paid').prop('checked', currentIsPaid);
+	$('#access_extend_days').on('change', function () {
+		var days = parseInt($(this).val(), 10);
+		if (isNaN(days) || days <= 0) {
+			return;
+		}
+
+		var baseDate = originalValidTo ? parseDateYmd(originalValidTo) : new Date();
+		if (!baseDate) {
+			showError(GP.invalidValidToDate);
+			$(this).val('0');
+			return;
+		}
+
+		baseDate.setDate(baseDate.getDate() + days);
+		$('#access_validto_custom').val(formatDateYmd(baseDate));
+		$(this).val('0');
+	});
+
+	$('#access_clear_validto').on('change', function () {
+		var disabled = $(this).is(':checked');
+		$('#access_validto_custom').prop('disabled', disabled);
+		$('#access_extend_days').prop('disabled', disabled);
+	});
+}
+
+function parseDateYmd(value) {
+	var parts = value.split('-');
+	if (parts.length !== 3) {
+		return null;
+	}
+	var year = parseInt(parts[0], 10);
+	var month = parseInt(parts[1], 10);
+	var day = parseInt(parts[2], 10);
+	if (isNaN(year) || isNaN(month) || isNaN(day)) {
+		return null;
+	}
+	var date = new Date(year, month - 1, day);
+	if (date.getFullYear() !== year || (date.getMonth() + 1) !== month || date.getDate() !== day) {
+		return null;
+	}
+	return date;
+}
+
+function formatDateYmd(date) {
+	var year = date.getFullYear();
+	var month = String(date.getMonth() + 1);
+	var day = String(date.getDate());
+	if (month.length < 2) {
+		month = '0' + month;
+	}
+	if (day.length < 2) {
+		day = '0' + day;
+	}
+	return year + '-' + month + '-' + day;
+}
+
 function onProjectGroupEditClick(item) {
 	var group = $('#' + item).val();
 	if (group) {

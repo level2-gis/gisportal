@@ -283,7 +283,7 @@
                     <th data-sortable="true" data-field="gp_client"><?php echo $this->lang->line('gp_client'); ?></th>
                     <th class="text-uppercase" data-sortable="true" data-field="gp_crs"><?php echo $this->lang->line('gp_crs'); ?></th>
                     <?php if ($is_admin){ ?>
-                        <th><?php echo $this->lang->line('gp_action'); ?></th>
+                        <th class="col-md-1"><?php echo $this->lang->line('gp_action'); ?></th>
                     <?php } ?>
                 </tr>
                 </thead>
@@ -309,7 +309,7 @@
                         <td class="col-md-2"><?php echo html_escape($project_item['client']); ?></td>
                         <td class="col-md-1"><?php echo $project_item['crs']; ?></td>
                         <?php if ($is_admin){ ?>
-                            <td class="col-md-2">
+                            <td class="col-md-1">
                                 <a class="btn btn-default" href="<?php echo site_url('projects/edit/' . $project_item['id']); ?>">
                                     <?php echo $this->lang->line('gp_project'); ?>
                                 </a>
@@ -355,7 +355,7 @@
 						data-field="gp_first_name"><?php echo $this->lang->line('gp_first_name'); ?></th>
 					<th data-sortable="true"
 						data-field="gp_last_name"><?php echo $this->lang->line('gp_last_name'); ?></th>
-					<th data-sortable="true" data-visible="false"
+					<th data-sortable="true"
 						data-field="gp_email"><?php echo $this->lang->line('gp_email'); ?></th>
 					<th data-sortable="true" data-visible="false"
 						data-field="gp_organization"><?php echo $this->lang->line('gp_organization'); ?></th>
@@ -365,6 +365,12 @@
 						data-field="gp_count_login"><?php echo $this->lang->line('gp_count_login'); ?></th>
 					<th data-sortable="true"
 						data-field="gp_last_login"><?php echo $this->lang->line('gp_last_login'); ?></th>
+					<th data-sortable="true"
+						data-field="gp_valid_to"><?php echo $this->lang->line('gp_valid_to'); ?></th>
+					<th data-sortable="true"
+						data-field="gp_is_paid"><?php echo $this->lang->line('gp_is_paid'); ?></th>
+					<th data-sortable="true" data-visible="false"
+						data-field="gp_customer_ref"><?php echo $this->lang->line('gp_customer_ref'); ?></th>
 					<th data-field="gp_role"><?php echo $this->lang->line('gp_role'); ?></th>
 					<th data-sortable="true" data-visible="false"
 						data-field="gp_active"><?php echo lang('index_active_link'); ?></th>
@@ -382,20 +388,36 @@
 						<td class="col-md-1"><?php echo set_datestr($user_item['registered']); ?></td>
 						<td class="col-md-1"><?php echo $user_item['count_login']; ?></td>
 						<td class="col-md-1"><?php echo set_datestr($user_item['last_login']); ?></td>
+						<td class="col-md-1"><?php echo set_datestr($user_item['validto'], false); ?></td>
+						<td class="col-md-1"><?php echo set_check_icon($user_item['is_paid']); ?></td>
+						<td class="col-md-1"><?php echo html_escape($user_item['customer_ref']); ?></td>
 						<td class="col-md-1"><a href="#"
 												onclick="switchRole(<?php echo $group['id'] . ',' . $user_item['user_id'] . ',' . $user_item['role_id']; ?>,'project_groups')"><?php echo $user_item['role']; ?></a>
 						</td>
 						<td class="col-md-1"><?php echo set_check_icon($user_item['active']); ?></td>
 						<td class="col-md-1"><?php echo set_check_icon($user_item['mask_id']); ?></td>
 						<td class="col-md-2">
-							<a class="btn btn-default"
-							   href="<?php echo site_url('users/edit/' . $user_item['user_id']); ?>"><?php echo $this->lang->line('gp_user'); ?></a>
+							<a class="btn btn-default btn-xs" title="<?php echo html_escape($this->lang->line('gp_user')); ?>"
+							   href="<?php echo site_url('users/edit/' . $user_item['user_id']); ?>">
+								<span class="glyphicon glyphicon-user" aria-hidden="true"></span>
+							</a>
+							<a class="btn btn-info btn-xs" title="<?php echo html_escape($this->lang->line('gp_edit_access')); ?>"
+							   data-validto="<?php echo html_escape(set_datestr($user_item['validto'], false)); ?>"
+							   data-is-paid="<?php echo $user_item['is_paid'] ? '1' : '0'; ?>"
+							   data-customer-ref="<?php echo html_escape($user_item['customer_ref']); ?>"
+							   onclick="editUserAccess(this,<?php echo $group['id'] . ',' . $user_item['user_id']; ?>)">
+								<span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>
+							</a>
 							<?php if ($masks_count > 0): ?>
-								<a class="btn btn-primary"
-								   onclick="restrictArea(<?php echo $group['id'] . ',' . $user_item['user_id'] . ',' . $group['client_id'] . ',' . $user_item['mask_id']; ?>)"><?php echo $this->lang->line('gp_area'); ?></a>
+								<a class="btn btn-primary btn-xs" title="<?php echo html_escape($this->lang->line('gp_area')); ?>"
+								   onclick="restrictArea(<?php echo $group['id'] . ',' . $user_item['user_id'] . ',' . $group['client_id'] . ',' . $user_item['mask_id']; ?>)">
+									<span class="glyphicon glyphicon-globe" aria-hidden="true"></span>
+								</a>
 							<?php endif; ?>
-							<a class="btn btn-danger"
-							   onclick="confirmLink(GP.deleteRole,'User: <?php echo $user_item['first_name'] . ' ' . $user_item['last_name']; ?>','<?php echo site_url('users/remove_role/' . $group['id'] . '/' . $user_item['user_id'] . '/project_groups'); ?>')"><?php echo $this->lang->line('gp_remove'); ?></a>
+							<a class="btn btn-danger btn-xs" title="<?php echo html_escape($this->lang->line('gp_remove')); ?>"
+							   onclick="confirmLink(GP.deleteRole,'User: <?php echo $user_item['first_name'] . ' ' . $user_item['last_name']; ?>','<?php echo site_url('users/remove_role/' . $group['id'] . '/' . $user_item['user_id'] . '/project_groups'); ?>')">
+								<span class="glyphicon glyphicon-trash" aria-hidden="true"></span>
+							</a>
 						</td>
 					</tr>
 				<?php endforeach; ?>

@@ -431,6 +431,56 @@ class Users extends CI_Controller {
 		}
 	}
 
+	public function set_access($group_id, $user_id)
+	{
+		$task = 'project_groups_edit_access';
+
+		try {
+			if (!$this->ion_auth->can_execute_task($task)) {
+				throw new Exception('No permission!');
+			}
+
+			$validto_custom = trim((string)$this->input->post('validto_custom'));
+			$is_paid = $this->input->post('is_paid') === '1';
+			$customer_ref = $this->input->post('customer_ref', true);
+
+			if (!empty($validto_custom)) {
+				$validto_date = DateTime::createFromFormat('Y-m-d', $validto_custom);
+				if ($validto_date === false || $validto_date->format('Y-m-d') !== $validto_custom) {
+					throw new Exception('Invalid valid to date format.');
+				}
+			} else {
+				$validto_custom = null;
+			}
+
+			$res = $this->user_model->update_project_group_access(
+				$group_id,
+				$user_id,
+				$validto_custom,
+				$is_paid,
+				$customer_ref
+			);
+			$db_error = $this->db->error();
+			if (!empty($db_error['message'])) {
+				throw new Exception('Database error! Error Code [' . $db_error['code'] . '] Error: ' . $db_error['message']);
+			}
+
+			if (!$res) {
+				throw new Exception('Role not found.');
+			}
+
+			$this->output
+				->set_content_type('text/html')
+				->set_status_header(200)
+				->set_output('OK');
+		} catch (Exception $e) {
+			$this->output
+				->set_content_type('text/html')
+				->set_status_header(400)
+				->set_output($e->getMessage());
+		}
+	}
+
 	public function remove_role($group_id, $user_id, $back)
 	{
 

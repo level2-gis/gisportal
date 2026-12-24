@@ -254,6 +254,16 @@ class Project_groups extends CI_Controller
                 $data['title'] = $this->lang->line('gp_group') . ' ' . $title;
                 $data['projects'] = $this->project_model->get_projects($group['client_id'], '{'.$id.'}', FALSE);
                 $data['users'] = $this->user_model->get_project_group_users($id);
+                foreach ($data['users'] as &$user) {
+                    if (!array_key_exists('validto', $user)) {
+                        $user['validto'] = null;
+                    }
+                    $user['is_paid'] = !empty($user['is_paid']);
+                    if (!array_key_exists('customer_ref', $user) || $user['customer_ref'] === null) {
+                        $user['customer_ref'] = '';
+                    }
+                }
+                unset($user);
 
                 array_push($data['types'],['id' => PROJECT_GROUP, 'name' => $this->lang->line('gp_project_group')]);
                 //only allow edit type if there are none projects on the group

@@ -52,7 +52,7 @@ $color = $this->config->item('main_color') == null ? '#28377a' : $this->config->
 			src="<?php echo base_url("assets/js/bootstrap-table-reorder-rows.min.js"); ?>"></script>
 	<script type="text/javascript"
 			src="<?php echo base_url("assets/js/locale/bootstrap-table-" . $lang . ".js"); ?>"></script>
-	<script type="text/javascript" src="<?php echo base_url("assets/js/gisportal_common.js?v=20261224"); ?>"></script>
+	<script type="text/javascript" src="<?php echo base_url("assets/js/gisportal_common.js?v=20261224a"); ?>"></script>
 	<script type="text/javascript">
 
 		$(function () {
@@ -125,6 +125,9 @@ $color = $this->config->item('main_color') == null ? '#28377a' : $this->config->
 		GP.settings = {};
 		GP.settings.siteUrl = '<?php echo site_url(); ?>';
 		GP.settings.maxSearchResults = '20';  //max items, also possible value 'all'
+		GP.settings.csrfEnabled = <?php echo $this->config->item('csrf_protection') ? 'true' : 'false'; ?>;
+		GP.settings.csrfTokenName = '<?php echo $this->security->get_csrf_token_name(); ?>';
+		GP.settings.csrfTokenHash = '<?php echo $this->security->get_csrf_hash(); ?>';
 
 	</script>
 </head>

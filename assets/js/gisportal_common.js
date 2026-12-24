@@ -399,13 +399,13 @@ function editUserAccess(btn, group, user) {
 					}
 
 					$.ajax({
-						url: GP.settings.siteUrl + "/users/set_access/" + group + "/" + user,
+						url: GP.settings.siteUrl.replace(/\/+$/, '') + "/users/set_access/" + group + "/" + user,
 						method: 'POST',
-						data: {
+						data: buildAccessPayload({
 							validto_custom: validtoCustom,
 							is_paid: isPaid ? '1' : '0',
 							customer_ref: customerRef
-						},
+						}),
 						success: function () {
 							location.reload();
 						},
@@ -444,6 +444,13 @@ function editUserAccess(btn, group, user) {
 		$('#access_validto_custom').prop('disabled', disabled);
 		$('#access_extend_days').prop('disabled', disabled);
 	});
+}
+
+function buildAccessPayload(data) {
+	if (GP.settings.csrfEnabled) {
+		data[GP.settings.csrfTokenName] = GP.settings.csrfTokenHash;
+	}
+	return data;
 }
 
 function parseDateYmd(value) {

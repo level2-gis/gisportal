@@ -75,6 +75,19 @@ class Projects extends CI_Controller
 		$data['role'] = $user_role->role_name;
 		$data['projects'] = $this->get_user_projects($data['is_admin'], $client_id);
 		$data['navigation'] = $this->build_user_navigation($client);
+		$modules['modules'] = [];
+		$modules['client'] = $client->name;
+
+		if (file_exists(APPPATH . "models/modules/Module_model.php")) {
+			$this->load->model('modules/module_model');
+			$modules['modules'] = $this->module_model->get_modules($client_id, FALSE, $this->session->userdata('user_id'));
+		}
+
+		//if there is no project and single module, just open it
+		if (count($data['projects']) == 0 && count($modules['modules']) == 1) {
+			$module = $modules['modules'][0];
+			redirect(site_url(array('modules', $module['name'], $module['start'], $client->name)));
+		}
 
 		//rss with caching support
 		$this->load->helper('rss');
@@ -83,6 +96,9 @@ class Projects extends CI_Controller
 		$this->load->view('templates/header', $data);
 		$this->load->view('templates/header_navigation', $data);
 		$this->load->view('projects', $data);
+		if (!empty($modules['modules'])) {
+			$this->load->view('modules/view', $modules);
+		}
 		if (!empty($rss)) {
 			$this->load->view('rss_short', $rss);
 		}
@@ -132,6 +148,11 @@ class Projects extends CI_Controller
 			//if there is single project and no modules, just open it
 			if(count($data['projects']) == 1 && count($modules['modules']) == 0) {
 				redirect(site_url($this->config->item('web_client_url').$data['projects'][0]['name']));
+			}
+			//if there is no project and single module, just open it
+			if(count($data['projects']) == 0 && count($modules['modules']) == 1) {
+				$module = $modules['modules'][0];
+				redirect(site_url(array('modules', $module['name'], $module['start'], $client->name)));
 			}
 
 		} catch (Exception $e) {

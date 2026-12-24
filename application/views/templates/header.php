@@ -52,7 +52,7 @@ $color = $this->config->item('main_color') == null ? '#28377a' : $this->config->
 			src="<?php echo base_url("assets/js/bootstrap-table-reorder-rows.min.js"); ?>"></script>
 	<script type="text/javascript"
 			src="<?php echo base_url("assets/js/locale/bootstrap-table-" . $lang . ".js"); ?>"></script>
-	<script type="text/javascript" src="<?php echo base_url("assets/js/gisportal_common.js?v=20210901"); ?>"></script>
+	<script type="text/javascript" src="<?php echo base_url("assets/js/gisportal_common.js?v=20261224"); ?>"></script>
 	<script type="text/javascript">
 
 		$(function () {

@@ -156,8 +156,13 @@ class Projects extends CI_Controller
 			}
 
 		} catch (Exception $e) {
-			$this->session->set_flashdata('alert', '<div class="alert alert-danger text-center">' . $e->getMessage() . '</div>');
-			redirect("/");
+			$data['message'] = $e->getMessage();
+			$data['type'] = 'warning';
+			$this->load->view('templates/header', $data);
+			$this->load->view('templates/header_navigation', $data);
+			$this->load->view('message_view', $data);
+			$this->load->view('templates/footer');
+			return;
 		}
 
 		$this->load->view('templates/header', $data);
@@ -1615,15 +1620,21 @@ class Projects extends CI_Controller
 
         if(!empty($filter)) {
             if ($filter !== (integer)$client_id) {
-                $check = $this->user_model->has_project_group_role($user->user_id,$group_id);
+                $check = $this->user_model->has_project_group_role($user->user_id,$group_id, TRUE);
                 if(!$check) {
+                    if ($this->user_model->has_project_group_role($user->user_id, $group_id)) {
+                        throw new Exception(lang('gp_project_access_expired'));
+                    }
                     return $ret;
                 }
             }
         } else {
             if(!$is_admin) {
-                $check = $this->user_model->has_project_group_role($user->user_id,$group_id);
+                $check = $this->user_model->has_project_group_role($user->user_id,$group_id, TRUE);
                 if(!$check) {
+                    if ($this->user_model->has_project_group_role($user->user_id, $group_id)) {
+                        throw new Exception(lang('gp_project_access_expired'));
+                    }
                     return $ret;
                 }
             }

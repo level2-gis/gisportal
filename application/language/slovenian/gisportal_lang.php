@@ -60,6 +60,7 @@ $lang['gp_language'] = 'Jezik';
 $lang['gp_receive_system_emails'] = 'Prejemanje sistemske e-pošte';
 
 $lang['gp_no_projects'] = 'Zaenkrat ni projektov dodeljenih tebi!';
+$lang['gp_project_access_expired'] = 'Vaš dostop do zahtevanega projekta je potekel. Za podaljšanje nas <a target="_blank" href="https://level2.si/contact/?podrocje=geo-portal"><b>kontaktirajte.</b></a>';
 $lang['gp_no_public_projects'] = 'Zaenkrat ni javnih projektov za ogled!';
 
 $lang['gp_uploaded_files'] = 'Prenesene datoteke';

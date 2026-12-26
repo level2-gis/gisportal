@@ -228,16 +228,31 @@ class User_model extends CI_Model
         return FALSE;
     }
 
-    function has_project_group_role($user_id, $project_group_id)
+    /**
+     * @param bool $only_active true: include only roles with no validto or validto >= CURRENT_DATE
+     */
+    function has_project_group_role($user_id, $project_group_id, $only_active = FALSE)
     {
         $this->db->where('user_id', $user_id);
         if(!empty($project_group_id)) {
             $this->db->where('project_group_id', $project_group_id);
         }
+        if ($only_active) {
+            $this->db->where('(validto IS NULL OR validto >= CURRENT_DATE)', null, false);
+        }
         $query = $this->db->get('users_roles');
         $row = $query->row();
 
         return isset($row);
+    }
+
+    function has_expired_project_group_role($user_id)
+    {
+        $this->db->where('user_id', $user_id);
+        $this->db->where('project_group_id !=', null);
+        $this->db->where('validto <', 'CURRENT_DATE', false);
+
+        return $this->db->count_all_results('users_roles') > 0;
     }
 
     function copy_project_group_roles($source, $destination) {

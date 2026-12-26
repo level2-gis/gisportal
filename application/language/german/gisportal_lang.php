@@ -60,6 +60,7 @@ $lang['gp_language'] = 'Sprache';
 $lang['gp_receive_system_emails'] = 'Receive system emails';
 
 $lang['gp_no_projects'] = 'Momentan sind keine Projekte für Dich freigegeben!';
+$lang['gp_project_access_expired'] = 'Your access to this project group has expired. Please contact the administrator.';
 $lang['gp_no_public_projects'] = 'Momentan sind keine öffentlichen Projekte verfügbar!';
 
 $lang['gp_uploaded_files'] = 'Uploaded files';

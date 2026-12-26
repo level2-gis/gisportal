@@ -38,7 +38,12 @@ class Home extends CI_Controller
 		if (($data['clients'] === null) or (empty($data['clients']))) {
 			$data['projects_public'] = $this->project_model->get_public_projects();
 			if ($this->session->userdata('user_name') !== 'guest') {
-				$this->load->view('message_view', array('message' => $this->lang->line('gp_no_projects'), 'type' => 'warning'));
+                $message = $this->lang->line('gp_no_projects');
+                $user_id = $this->session->userdata('user_id');
+                if (!empty($user_id) && $this->user_model->has_expired_project_group_role($user_id)) {
+                    $message = $this->lang->line('gp_project_access_expired');
+                }
+				$this->load->view('message_view', array('message' => $message, 'type' => 'warning'));
 			}
 			if (($data['projects_public'] === null) or (empty($data['projects_public']))) {
 				$this->load->view('message_view', array('message' => $this->lang->line('gp_no_public_projects'), 'type' => 'info'));
@@ -46,10 +51,14 @@ class Home extends CI_Controller
 				$this->load->view('public_projects_view', $data);
             }
         } else if (count($data['clients']) === 1) {
-            if( $data['open_groups']) {
-                redirect('project_groups/view/' . $data['clients'][0]['id']);
+            $single_client = $data['clients'][0];
+            $user_id = $this->session->userdata('user_id');
+            if ($this->has_client_modules($user_id, $single_client['name'])) {
+                $this->load->view('clients', $data);
+            } else if ($data['open_groups']) {
+                redirect('project_groups/view/' . $single_client['id']);
             } else {
-                redirect('projects/view/' . $data['clients'][0]['id']);
+                redirect('projects/view/' . $single_client['id']);
             }
         } else {
             $this->load->view('clients', $data);
@@ -84,6 +93,24 @@ class Home extends CI_Controller
         }
 
         return $ret;
+    }
+
+    //modules are an extension to gisportal, the model is not always deployed
+    private function has_client_modules($user_id, $client_name)
+    {
+        if (empty($user_id) || empty($client_name) || !file_exists(APPPATH . 'models/modules/Module_model.php')) {
+            return false;
+        }
+
+        $this->load->model('modules/module_model');
+        $modules = $this->module_model->get_user_modules($user_id);
+        foreach ($modules as $module) {
+            if (($module['client_name'] ?? null) === $client_name) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
 
